@@ -4,20 +4,10 @@ from __future__ import annotations
 
 import sys
 
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QApplication, QLabel, QMainWindow
+from PySide6.QtWidgets import QApplication
 
-
-def create_main_window() -> QMainWindow:
-    """Create the main application window."""
-    window = QMainWindow()
-    window.setWindowTitle('Gibberifire')
-
-    label = QLabel('Gibberifire Desktop UI (placeholder)')
-    label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-    window.setCentralWidget(label)
-
-    return window
+from gibberifire_desktop.views.main_window import MainWindow
+from gibberifire_desktop.views.styles import APP_QSS
 
 
 def main() -> int:
@@ -26,7 +16,8 @@ def main() -> int:
     app.setApplicationName('Gibberifire')
     app.setApplicationDisplayName('Gibberifire')
     app.setOrganizationName('Gibberifire')
-    window = create_main_window()
+    app.setStyleSheet(APP_QSS)
+    window = MainWindow()
     window.resize(900, 600)
     window.show()
     return app.exec()
