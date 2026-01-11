@@ -53,7 +53,7 @@ class DetectPresenter(ScreenPresenter):
 
     def on_clear(self) -> None:
         """Clear detect state and reset status."""
-        self._view.set_detect_result(False)
+        self._view.set_detect_result(None)
         self._view.set_status_message('Cleared.')
         self._log.log('info', 'detect_clear')
         self._view.update_log(self._log.tail_text())

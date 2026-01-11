@@ -11,10 +11,9 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QScrollArea, QVBoxLayout, QWi
 from .widgets import build_detect_panel, build_log_panel
 
 if TYPE_CHECKING:
-    from gibberifire_desktop.presenters.base import ScreenPresenter
-
-if TYPE_CHECKING:
     from PySide6.QtWidgets import QWidget as QtWidget
+
+    from gibberifire_desktop.presenters.base import ScreenPresenter
 
 
 class DetectScreenView(QWidget):
@@ -62,11 +61,16 @@ class DetectScreenView(QWidget):
         """Return input text."""
         return self._panel.input_text.toPlainText()
 
-    def set_detect_result(self, value: bool) -> None:  # noqa: FBT001
+    def set_detect_result(self, value: bool | None) -> None:  # noqa: FBT001
         """Set detect result."""
-        label = 'Protected' if value else 'Clean'
+        if value is None:
+            label = 'No result yet'
+            result = 'neutral'
+        else:
+            label = 'Protected' if value else 'Clean'
+            result = 'positive' if value else 'negative'
         self._panel.result_label.setText(label)
-        self._panel.result_label.setProperty('result', 'positive' if value else 'negative')
+        self._panel.result_label.setProperty('result', result)
         self._panel.result_label.setAlignment(Qt.AlignmentFlag.AlignLeft)
         self._panel.result_label.style().unpolish(self._panel.result_label)
         self._panel.result_label.style().polish(self._panel.result_label)

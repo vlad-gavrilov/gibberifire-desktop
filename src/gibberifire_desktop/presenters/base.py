@@ -40,7 +40,7 @@ class DetectView(Protocol):
         """Return current input text."""
         ...
 
-    def set_detect_result(self, value: bool) -> None:  # noqa: FBT001
+    def set_detect_result(self, value: bool | None) -> None:  # noqa: FBT001
         """Set detect result state."""
         ...
 

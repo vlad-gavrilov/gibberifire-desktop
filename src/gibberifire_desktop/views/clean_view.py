@@ -11,10 +11,9 @@ from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout, QScrollArea, QV
 from .widgets import build_log_panel, build_text_panel
 
 if TYPE_CHECKING:
-    from gibberifire_desktop.presenters.base import ScreenPresenter
-
-if TYPE_CHECKING:
     from PySide6.QtWidgets import QWidget as QtWidget
+
+    from gibberifire_desktop.presenters.base import ScreenPresenter
 
 
 class CleanView(QWidget):
