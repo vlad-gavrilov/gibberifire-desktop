@@ -1,16 +1,14 @@
 # -*- mode: python ; coding: utf-8 -*-
 from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_data_files, collect_submodules
-
-project_root = Path(__file__).resolve().parents[1]
+# PyInstaller injects SPEC (path to this .spec) into the spec namespace
+project_root = Path(SPEC).resolve().parents[1]
 src_root = project_root / "src"
 entry = src_root / "gibberifire_desktop" / "__main__.py"
 
-block_cipher = None
-
-hiddenimports = collect_submodules("PySide6")
-datas = collect_data_files("PySide6")
+# PySide6 is handled by PyInstaller's hook; avoid duplicate collection
+hiddenimports = []
+datas = []
 
 a = Analysis(
     [str(entry)],
@@ -25,7 +23,7 @@ a = Analysis(
     noarchive=False,
 )
 
-pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
+pyz = PYZ(a.pure, a.zipped_data)
 
 exe = EXE(
     pyz,
@@ -54,5 +52,5 @@ app = BUNDLE(
     coll,
     name="Gibberifire.app",
     icon=None,
-    bundle_identifier=None,
+    bundle_identifier="com.gibberifire.desktop",
 )
