@@ -29,7 +29,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "gibberifire>=0.1.0",
+    "gibberifire==0.1.0",
     "pyside6>=6.10.1",
 ]
 
