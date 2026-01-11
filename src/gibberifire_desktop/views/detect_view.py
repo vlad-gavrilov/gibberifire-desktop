@@ -111,3 +111,11 @@ class DetectScreenView(QWidget):
         self._panel.status_label.setProperty('status', status)
         self._panel.status_label.style().unpolish(self._panel.status_label)
         self._panel.status_label.style().polish(self._panel.status_label)
+
+    def trigger_run(self) -> None:
+        """Invoke the run action."""
+        self._on_run()
+
+    def trigger_clear(self) -> None:
+        """Invoke the clear action."""
+        self._on_clear()
